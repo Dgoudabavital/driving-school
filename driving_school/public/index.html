@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[DRIVING SCHOOL NAME] — Official Website</title>
+  <meta name="description" content="[ADD META DESCRIPTION HERE]">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ======================== NAVBAR ======================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#home" class="nav-logo" onclick="showPage('home')">
+          <div class="logo-box">
+            <!-- [ADD DRIVING SCHOOL LOGO ICON HERE] -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2" />
+              <path d="M16 8h4l3 5v3h-7V8z" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+          </div>
+          <div class="logo-text">
+            [SCHOOL NAME]<br>
+            <span class="logo-placeholder">Driving School</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home" onclick="showPage('home');setActiveNav(this)">Home</a></li>
+          <li><a href="#courses" onclick="showPage('courses');setActiveNav(this)">Courses & Services</a></li>
+          <li><a href="#about" onclick="showPage('about');setActiveNav(this)">About Us</a></li>
+          <li><a href="#contact" onclick="showPage('contact');setActiveNav(this)">Contact</a></li>
+        </ul>
+        <a href="#join" class="btn btn-primary nav-cta" onclick="showPage('join')">
+          <Emb></Emb>Enroll Now
+        </a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" onclick="showPage('home');closeMobileNav()">Home</a>
+    <a href="#courses" onclick="showPage('courses');closeMobileNav()">Courses & Services</a>
+    <a href="#about" onclick="showPage('about');closeMobileNav()">About Us</a>
+    <a href="#contact" onclick="showPage('contact');closeMobileNav()">Contact</a>
+    <a href="#join" class="btn btn-primary" onclick="showPage('join');closeMobileNav()">Enroll Now</a>
+  </div>
+
+  <!-- ======================== HOME PAGE ======================== -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero Slider -->
+    <section id="home" class="page-section">
+      <div class="hero">
+        <div class="slider-track" id="sliderTrack">
+          <!-- Slide 1 -->
+          <div class="slide">
+            <div class="slide-placeholder">
+              <div class="slide-placeholder-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+                <p>[ADD HERO IMAGE 1 HERE]</p>
+              </div>
+            </div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="hero-placeholder-badge">[TAGLINE BADGE]</span>
+              <h1>[ADD DRIVING<br><span>SCHOOL NAME</span><br>HERE]</h1>
+              <p>[ADD SHORT TAGLINE HERE] — e.g. "Learn Safe & Confident Driving"</p>
+              <div class="hero-btns">
+                <a href="#join" class="btn btn-primary" onclick="showPage('join')">Join Now</a>
+                <a href="#contact" class="btn btn-white" onclick="showPage('contact')">Contact Us</a>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="slide">
+            <div class="slide-placeholder">
+              <div class="slide-placeholder-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+                <p>[ADD HERO IMAGE 2 HERE]</p>
+              </div>
+            </div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="hero-placeholder-badge">[TAGLINE BADGE]</span>
+              <h1>[ADD DRIVING<br><span>SCHOOL NAME</span><br>HERE]</h1>
+              <p>[ADD SHORT TAGLINE HERE]</p>
+              <div class="hero-btns">
+                <a href="#join" class="btn btn-primary" onclick="showPage('join')">Join Now</a>
+                <a href="#contact" class="btn btn-white" onclick="showPage('contact')">Contact Us</a>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="slide">
+            <div class="slide-placeholder">
+              <div class="slide-placeholder-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+                <p>[ADD HERO IMAGE 3 HERE]</p>
+              </div>
+            </div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="hero-placeholder-badge">[TAGLINE BADGE]</span>
+              <h1>[ADD DRIVING<br><span>SCHOOL NAME</span><br>HERE]</h1>
+              <p>[ADD SHORT TAGLINE HERE]</p>
+              <div class="hero-btns">
+                <a href="#join" class="btn btn-primary" onclick="showPage('join')">Join Now</a>
+                <a href="#contact" class="btn btn-white" onclick="showPage('contact')">Contact Us</a>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 4 -->
+          <div class="slide">
+            <div class="slide-placeholder">
+              <div class="slide-placeholder-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+                <p>[ADD HERO IMAGE 4 HERE]</p>
+              </div>
+            </div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="hero-placeholder-badge">[TAGLINE BADGE]</span>
+              <h1>[ADD DRIVING<br><span>SCHOOL NAME</span><br>HERE]</h1>
+              <p>[ADD SHORT TAGLINE HERE]</p>
+              <div class="hero-btns">
+                <a href="#join" class="btn btn-primary" onclick="showPage('join')">Join Now</a>
+                <a href="#contact" class="btn btn-white" onclick="showPage('contact')">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div><!-- /slider-track -->
+        <button class="slider-arrow prev" onclick="changeSlide(-1)" aria-label="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button class="slider-arrow next" onclick="changeSlide(1)" aria-label="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+        <div class="slider-dots" id="sliderDots">
+          <div class="dot active" onclick="goToSlide(0)"></div>
+          <div class="dot" onclick="goToSlide(1)"></div>
+          <div class="dot" onclick="goToSlide(2)"></div>
+          <div class="dot" onclick="goToSlide(3)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Strip -->
+    <div class="location-strip">
+      <div class="container">
+        <div class="location-strip-inner">
+          <div class="location-strip-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div class="location-strip-text">
+            <strong>[ADD OFFICE ADDRESS HERE]</strong>
+            <p>[City, State, PIN Code]</p>
+          </div>
+          <a href="[ADD GOOGLE MAP LINK HERE]" class="map-link" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            View on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- School Introduction -->
+    <section class="section">
+      <div class="container">
+        <div class="intro-grid fade-in">
+          <div class="intro-img-box">
+            <div class="placeholder-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <p>[ADD SCHOOL PHOTO HERE]</p>
+            </div>
+          </div>
+          <div class="intro-text">
+            <span class="badge">About Our School</span>
+            <h2 class="section-title">Welcome to<br>[DRIVING SCHOOL NAME]</h2>
+            <div class="intro-desc">
+              [ADD SHORT INTRODUCTION ABOUT DRIVING SCHOOL HERE] — Brief, trustworthy, and professional description of
+              the school's background, values, and commitment to students.
+            </div>
+            <a href="#about" class="btn btn-primary" onclick="showPage('about')">Learn More About Us</a>
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-num">[00]+</div>
+                <div class="stat-label">Years of Experience</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">[000]+</div>
+                <div class="stat-label">Students Trained</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">[0]+</div>
+                <div class="stat-label">Expert Instructors</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction Video -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <span class="badge">Watch & Learn</span>
+          <h2 class="section-title">Our Introduction Video</h2>
+          <p class="section-subtitle">Get a feel for our training environment, instructors, and what makes us different.
+          </p>
+        </div>
+        <div class="video-wrapper fade-in">
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="play-btn" onclick="loadVideo()">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 3l14 9-14 9V3z" />
+              </svg>
+            </div>
+            <iframe src="into.mp4" allowfullscreen></iframe>
+          </div>
+          <!-- Replace the div above with: <iframe src="[YOUTUBE EMBED URL]" allowfullscreen></iframe> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="badge">What We Offer</span>
+          <h2 class="section-title">Our Courses</h2>
+          <p class="section-subtitle">Explore our range of driving courses designed for all skill levels.</p>
+        </div>
+        <div class="courses-grid fade-in">
+          <!-- Course 1 -->
+          <div class="course-card">
+            <div class="course-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13" rx="2" />
+                <path d="M16 8h4l3 5v3h-7V8z" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+            <div class="course-placeholder">[ADD COURSE 1 DETAILS HERE]</div>
+            <div class="course-name">[Course Name 1]</div>
+            <div class="course-meta">
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg> [Duration]</div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg> [Vehicle Type]</div>
+            </div>
+            <a href="#courses" class="btn btn-outline btn-sm" onclick="showPage('courses')">Learn More</a>
+          </div>
+          <!-- Course 2 -->
+          <div class="course-card">
+            <div class="course-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <div class="course-placeholder">[ADD COURSE 2 DETAILS HERE]</div>
+            <div class="course-name">[Course Name 2]</div>
+            <div class="course-meta">
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg> [Duration]</div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg> [Vehicle Type]</div>
+            </div>
+            <a href="#courses" class="btn btn-outline btn-sm" onclick="showPage('courses')">Learn More</a>
+          </div>
+          <!-- Course 3 -->
+          <div class="course-card">
+            <div class="course-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <div class="course-placeholder">[ADD COURSE 3 DETAILS HERE]</div>
+            <div class="course-name">[Course Name 3]</div>
+            <div class="course-meta">
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg> [Duration]</div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg> [Vehicle Type]</div>
+            </div>
+            <a href="#courses" class="btn btn-outline btn-sm" onclick="showPage('courses')">Learn More</a>
+          </div>
+          <!-- Course 4 -->
+          <div class="course-card">
+            <div class="course-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div class="course-placeholder">[ADD COURSE 4 DETAILS HERE]</div>
+            <div class="course-name">[Course Name 4]</div>
+            <div class="course-meta">
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg> [Duration]</div>
+              <div class="meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 5v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg> [Vehicle Type]</div>
+            </div>
+            <a href="#courses" class="btn btn-outline btn-sm" onclick="showPage('courses')">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructors Preview -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="badge">Our Team</span>
+          <h2 class="section-title">Meet Our Instructors</h2>
+          <p class="section-subtitle">Experienced and certified professionals dedicated to making you a confident
+            driver.</p>
+        </div>
+        <div class="instructors-grid fade-in">
+          <!-- Instructor 1 -->
+          <div class="instructor-card">
+            <div class="instructor-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="instructor-name">[Instructor Name 1]</div>
+            <div class="instructor-role">[ADD INSTRUCTOR PHOTO HERE]</div>
+            <div class="instructor-exp">[X] Years Experience · [Specialty]</div>
+            <a href="#about" class="btn btn-outline btn-sm" onclick="showPage('about')">View Profile</a>
+          </div>
+          <!-- Instructor 2 -->
+          <div class="instructor-card">
+            <div class="instructor-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="instructor-name">[Instructor Name 2]</div>
+            <div class="instructor-role">[ADD INSTRUCTOR PHOTO HERE]</div>
+            <div class="instructor-exp">[X] Years Experience · [Specialty]</div>
+            <a href="#about" class="btn btn-outline btn-sm" onclick="showPage('about')">View Profile</a>
+          </div>
+          <!-- Instructor 3 -->
+          <div class="instructor-card">
+            <div class="instructor-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="instructor-name">[Instructor Name 3]</div>
+            <div class="instructor-role">[ADD INSTRUCTOR PHOTO HERE]</div>
+            <div class="instructor-exp">[X] Years Experience · [Specialty]</div>
+            <a href="#about" class="btn btn-outline btn-sm" onclick="showPage('about')">View Profile</a>
+          </div>
+          <!-- Instructor 4 -->
+          <div class="instructor-card">
+            <div class="instructor-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="instructor-name">[Instructor Name 4]</div>
+            <div class="instructor-role">[ADD INSTRUCTOR PHOTO HERE]</div>
+            <div class="instructor-exp">[X] Years Experience · [Specialty]</div>
+            <a href="#about" class="btn btn-outline btn-sm" onclick="showPage('about')">View Profile</a>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:36px;">
+          <a href="#about" class="btn btn-dark" onclick="showPage('about')">Meet the Full Team</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="badge">Get in Touch</span>
+          <h2 class="section-title">Contact Us</h2>
+          <p class="section-subtitle">Reach out to us for enquiries, enrollments, or any questions.</p>
+        </div>
+        <div class="contact-preview-grid fade-in">
+          <div>
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                  </svg>
+                </div>
+                <div class="contact-info-text">
+                  <strong>Phone Number</strong>
+                  <p>[ADD CONTACT NUMBER HERE]</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div class="contact-info-text">
+                  <strong>Email Address</strong>
+                  <p>[ADD EMAIL ADDRESS HERE]</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div class="contact-info-text">
+                  <strong>Office Location</strong>
+                  <p>[ADD OFFICE LOCATION HERE]</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div class="contact-info-text">
+                  <strong>Office Timings</strong>
+                  <p>[ADD OFFICE TIMINGS HERE]</p>
+                </div>
+              </div>
+            </div>
+            <div class="contact-btns">
+              <a href="https://wa.me/[WHATSAPP NUMBER]" class="btn btn-whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                WhatsApp Us
+              </a>
+              <a href="#contact" class="btn btn-outline" onclick="showPage('contact')">Contact Page</a>
+            </div>
+          </div>
+          <div class="contact-map-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <p>[ADD GOOGLE MAP LINK HERE]</p>
+            <p style="font-size:0.75rem;text-align:center;padding:0 20px;">[Embedded Google Map will appear here.
+              Replace with &lt;iframe&gt; embed code from Google Maps]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-home -->
+
+  <!-- ======================== COURSES PAGE ======================== -->
+  <div id="page-courses" class="page">
+    <div class="courses-page-hero">
+      <div class="container">
+        <span class="badge" style="background:rgba(255,255,255,0.15);color:#fff;">What We Offer</span>
+        <h1>Courses & Services</h1>
+        <p>Comprehensive driving programs for every level and vehicle type.</p>
+      </div>
+    </div>
+
+    <!-- Courses Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="badge">Training Programs</span>
+          <h2 class="section-title">Our Driving Courses</h2>
+        </div>
+        <div class="courses-full-grid fade-in">
+          <!-- Course 1 -->
+          <div class="course-card-full">
+            <div class="course-card-header">
+              <span class="course-label label-green">Beginner Friendly</span>
+              <h3>[ADD FULL COURSE 1 DETAILS HERE]<br>[Course Name 1]</h3>
+              <div class="course-price-tag">[₹ Price] <span>/ course</span></div>
+            </div>
+            <div class="course-card-body">
+              <ul class="course-details-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg> Duration: [e.g. 30 Days]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <path d="M16 8h4l3 5v3h-7V8z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg> Vehicle: [Vehicle Type]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg> Timings: [Training Timings]</li>
+              </ul>
+              <button class="show-more-btn" onclick="toggleShowMore(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+                Show More
+              </button>
+              <div class="show-more-content">
+                <div class="course-desc-placeholder">[ADD FULL COURSE 1 DESCRIPTION HERE — include what's covered, who
+                  it's for, what students will learn, and any special inclusions like license assistance]</div>
+              </div>
+              <a href="#join" class="btn btn-primary" style="width:100%;justify-content:center;"
+                onclick="showPage('join')">Enrol Now</a>
+            </div>
+          </div>
+          <!-- Course 2 -->
+          <div class="course-card-full">
+            <div class="course-card-header">
+              <span class="course-label label-blue">License Assistance</span>
+              <h3>[ADD FULL COURSE 2 DETAILS HERE]<br>[Course Name 2]</h3>
+              <div class="course-price-tag">[₹ Price] <span>/ course</span></div>
+            </div>
+            <div class="course-card-body">
+              <ul class="course-details-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg> Duration: [e.g. 45 Days]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <path d="M16 8h4l3 5v3h-7V8z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg> Vehicle: [Vehicle Type]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg> Timings: [Training Timings]</li>
+              </ul>
+              <button class="show-more-btn" onclick="toggleShowMore(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+                Show More
+              </button>
+              <div class="show-more-content">
+                <div class="course-desc-placeholder">[ADD FULL COURSE 2 DESCRIPTION HERE]</div>
+              </div>
+              <a href="#join" class="btn btn-primary" style="width:100%;justify-content:center;"
+                onclick="showPage('join')">Enrol Now</a>
+            </div>
+          </div>
+          <!-- Course 3 -->
+          <div class="course-card-full">
+            <div class="course-card-header">
+              <span class="course-label label-orange">Flexible Timings</span>
+              <h3>[ADD FULL COURSE 3 DETAILS HERE]<br>[Course Name 3]</h3>
+              <div class="course-price-tag">[₹ Price] <span>/ course</span></div>
+            </div>
+            <div class="course-card-body">
+              <ul class="course-details-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg> Duration: [e.g. 20 Days]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <path d="M16 8h4l3 5v3h-7V8z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg> Vehicle: [Vehicle Type]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg> Timings: [Training Timings]</li>
+              </ul>
+              <button class="show-more-btn" onclick="toggleShowMore(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+                Show More
+              </button>
+              <div class="show-more-content">
+                <div class="course-desc-placeholder">[ADD FULL COURSE 3 DESCRIPTION HERE]</div>
+              </div>
+              <a href="#join" class="btn btn-primary" style="width:100%;justify-content:center;"
+                onclick="showPage('join')">Enrol Now</a>
+            </div>
+          </div>
+          <!-- Course 4 -->
+          <div class="course-card-full">
+            <div class="course-card-header">
+              <span class="course-label label-green">Advanced</span>
+              <h3>[ADD FULL COURSE 4 DETAILS HERE]<br>[Course Name 4]</h3>
+              <div class="course-price-tag">[₹ Price] <span>/ course</span></div>
+            </div>
+            <div class="course-card-body">
+              <ul class="course-details-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg> Duration: [e.g. 60 Days]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <path d="M16 8h4l3 5v3h-7V8z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg> Vehicle: [Vehicle Type]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg> Timings: [Training Timings]</li>
+              </ul>
+              <button class="show-more-btn" onclick="toggleShowMore(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+                Show More
+              </button>
+              <div class="show-more-content">
+                <div class="course-desc-placeholder">[ADD FULL COURSE 4 DESCRIPTION HERE]</div>
+              </div>
+              <a href="#join" class="btn btn-primary" style="width:100%;justify-content:center;"
+                onclick="showPage('join')">Enrol Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <span class="badge">Extra Support</span>
+          <h2 class="section-title">Additional Services</h2>
+          <p class="section-subtitle">Beyond training, we offer a range of services to support your driving journey.</p>
+        </div>
+        <div class="services-grid fade-in">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <h3>[ADD EXTRA SERVICE 1 HERE]</h3>
+            <p>[Add a brief description of this service — e.g. License application assistance, document support, RTO
+              coordination]</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3>[ADD EXTRA SERVICE 2 HERE]</h3>
+            <p>[Add a brief description of this service — e.g. Refresher classes for existing drivers, road test
+              preparation]</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <h3>[ADD EXTRA SERVICE 3 HERE]</h3>
+            <p>[Add a brief description of this service — e.g. Pickup and drop support during training sessions]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Media -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <span class="badge">See It in Action</span>
+          <h2 class="section-title">Training Gallery</h2>
+          <p class="section-subtitle">A glimpse of our training sessions, facilities, and students in action.</p>
+        </div>
+        <div class="media-grid fade-in">
+          <div class="media-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <p>[ADD TRAINING PHOTO 1 HERE]</p>
+          </div>
+          <div class="media-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <p>[ADD TRAINING PHOTO 2 HERE]</p>
+          </div>
+          <div class="media-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <p>[ADD TRAINING PHOTO 3 HERE]</p>
+          </div>
+          <div class="media-item video-item">
+            <div class="media-play-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 3l14 9-14 9V3z" />
+              </svg>
+            </div>
+            <p>[ADD TRAINING VIDEO 1 HERE]</p>
+          </div>
+          <div class="media-item video-item">
+            <div class="media-play-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 3l14 9-14 9V3z" />
+              </svg>
+            </div>
+            <p>[ADD TRAINING VIDEO 2 HERE]</p>
+          </div>
+          <div class="media-item"
+            style="background:var(--blue-light);border-color:var(--blue);border-style:solid;color:var(--blue);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <p>More Photos Available</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!-- /page-courses -->
+
+  <!-- ======================== ABOUT PAGE ======================== -->
+  <div id="page-about" class="page">
+    <div class="courses-page-hero">
+      <div class="container">
+        <span class="badge" style="background:rgba(255,255,255,0.15);color:#fff;">Our Story</span>
+        <h1>About Us</h1>
+        <p>Learn about our school, our team, and our commitment to safe driving.</p>
+      </div>
+    </div>
+
+    <!-- Office Section -->
+    <section class="section">
+      <div class="container">
+        <div class="about-office-grid fade-in">
+          <div class="office-photo">
+            <div class="placeholder-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <p>[ADD OFFICE PHOTO HERE]</p>
+            </div>
+          </div>
+          <div>
+            <span class="badge">Our Location</span>
+            <h2 class="section-title" style="margin-bottom:20px;">Our Office</h2>
+            <div class="office-info-card">
+              <h4>Address</h4>
+              <p>[ADD OFFICE LOCATION HERE] — Full office address including landmark, city, and PIN code</p>
+            </div>
+            <div class="office-info-card">
+              <h4>About the Office</h4>
+              <p>[ADD SHORT OFFICE DESCRIPTION HERE] — Brief description of the office environment, facilities, parking,
+                and what students can expect when they visit</p>
+            </div>
+            <a href="[ADD GOOGLE MAP LINK HERE]" class="btn btn-outline" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              View on Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission, Vision, Goals -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <span class="badge">Our Purpose</span>
+          <h2 class="section-title">Mission, Vision & Goals</h2>
+        </div>
+        <div class="goals-grid fade-in">
+          <div class="goal-card">
+            <div class="goal-icon mission">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <h3>Our Mission</h3>
+            <p>[ADD MISSION HERE] — What the school aims to do every day for its students and community. Focus on safe,
+              confident, and professional driving training.</p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-icon vision">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <h3>Our Vision</h3>
+            <p>[ADD VISION HERE] — The long-term aspiration of the school. Becoming a trusted and recognized driving
+              school in the region.</p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-icon goals">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+              </svg>
+            </div>
+            <h3>Our Goals</h3>
+            <p>[ADD SCHOOL GOALS HERE] — Key goals and commitments: student success, road safety awareness, quality
+              training, and community impact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructors Detail -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="badge">Expert Team</span>
+          <h2 class="section-title">Our Instructors</h2>
+          <p class="section-subtitle">Meet the certified professionals guiding students every step of the way.</p>
+        </div>
+        <div class="instructors-about-grid fade-in">
+          <!-- Instructor 1 -->
+          <div class="instructor-about-card">
+            <div class="instructor-about-photo">
+              <div class="placeholder-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="44" height="44">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <p style="font-size:0.75rem;">[ADD INSTRUCTOR PHOTO HERE]</p>
+              </div>
+            </div>
+            <div class="instructor-about-info">
+              <h3>[Instructor Name 1]</h3>
+              <span class="info-tag">[Years] Years Experience</span>
+              <ul class="instructor-details-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+                  </svg> [Current Occupation]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4" />
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                  </svg> [Certifications]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                  </svg> Languages: [Languages Spoken]</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Instructor 2 -->
+          <div class="instructor-about-card">
+            <div class="instructor-about-photo">
+              <div class="placeholder-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="44" height="44">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <p style="font-size:0.75rem;">[ADD INSTRUCTOR PHOTO HERE]</p>
+              </div>
+            </div>
+            <div class="instructor-about-info">
+              <h3>[Instructor Name 2]</h3>
+              <span class="info-tag">[Years] Years Experience</span>
+              <ul class="instructor-details-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+                  </svg> [Current Occupation]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4" />
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                  </svg> [Certifications]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                  </svg> Languages: [Languages Spoken]</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Instructor 3 -->
+          <div class="instructor-about-card">
+            <div class="instructor-about-photo">
+              <div class="placeholder-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="44" height="44">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <p style="font-size:0.75rem;">[ADD INSTRUCTOR PHOTO HERE]</p>
+              </div>
+            </div>
+            <div class="instructor-about-info">
+              <h3>[Instructor Name 3]</h3>
+              <span class="info-tag">[Years] Years Experience</span>
+              <ul class="instructor-details-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+                  </svg> [Current Occupation]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4" />
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                  </svg> [Certifications]</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                  </svg> Languages: [Languages Spoken]</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safe Driving Awareness -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <span class="badge">Road Safety</span>
+          <h2 class="section-title">Safe Driving Awareness</h2>
+          <p class="section-subtitle">We believe safe roads begin with informed, responsible drivers.</p>
+        </div>
+        <div class="safety-grid fade-in">
+          <div class="safety-card">
+            <div class="safety-num">1</div>
+            <div class="safety-text">
+              <h4>[ADD SAFE DRIVING POINT 1 HERE]</h4>
+              <p>[Description of the safety tip — e.g. Always wear your seatbelt / helmet when driving]</p>
+            </div>
+          </div>
+          <div class="safety-card">
+            <div class="safety-num">2</div>
+            <div class="safety-text">
+              <h4>[ADD SAFE DRIVING POINT 2 HERE]</h4>
+              <p>[Description of the safety tip — e.g. Obey all traffic rules and signals at all times]</p>
+            </div>
+          </div>
+          <div class="safety-card">
+            <div class="safety-num">3</div>
+            <div class="safety-text">
+              <h4>[ADD SAFE DRIVING POINT 3 HERE]</h4>
+              <p>[Description of the safety tip — e.g. Never use your mobile phone while driving]</p>
+            </div>
+          </div>
+          <div class="safety-card">
+            <div class="safety-num">4</div>
+            <div class="safety-text">
+              <h4>[ADD SAFE DRIVING POINT 4 HERE]</h4>
+              <p>[Description of the safety tip — e.g. Practice defensive driving and stay alert at all times]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!-- /page-about -->
+
+  <!-- ======================== CONTACT PAGE ======================== -->
+  <div id="page-contact" class="page">
+    <div class="courses-page-hero">
+      <div class="container">
+        <span class="badge" style="background:rgba(255,255,255,0.15);color:#fff;">Reach Us</span>
+        <h1>Contact Us</h1>
+        <p>We're here to help. Reach out to us anytime.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-page-grid fade-in">
+          <!-- Left: Contact Info -->
+          <div>
+            <div class="contact-person-card">
+              <div class="contact-person-photo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <h3>[ADD CONTACT PERSON NAME HERE]</h3>
+              <p>[ADD CONTACT PERSON PHOTO HERE] — Contact person designation/role</p>
+              <div class="contact-action-btn">
+                <a href="tel:[PHONE]" class="btn btn-primary btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                  </svg>
+                  Call Now
+                </a>
+                <a href="https://wa.me/[WHATSAPP]" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+              </div>
+            </div>
+            <div class="contact-list">
+              <div class="contact-list-item">
+                <div class="contact-list-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                  </svg></div>
+                <div class="contact-list-text"><strong>Phone</strong>
+                  <p>[ADD PHONE NUMBER HERE]</p>
+                </div>
+              </div>
+              <div class="contact-list-item">
+                <div class="contact-list-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                  </svg></div>
+                <div class="contact-list-text"><strong>WhatsApp</strong>
+                  <p>[ADD WHATSAPP NUMBER HERE]</p>
+                </div>
+              </div>
+              <div class="contact-list-item">
+                <div class="contact-list-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg></div>
+                <div class="contact-list-text"><strong>Email</strong>
+                  <p>[ADD EMAIL ADDRESS HERE]</p>
+                </div>
+              </div>
+              <div class="contact-list-item">
+                <div class="contact-list-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg></div>
+                <div class="contact-list-text"><strong>Address</strong>
+                  <p>[ADD OFFICE ADDRESS HERE]</p>
+                </div>
+              </div>
+              <div class="contact-list-item">
+                <div class="contact-list-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg></div>
+                <div class="contact-list-text"><strong>Office Timings</strong>
+                  <p>[ADD OFFICE TIMINGS HERE]</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:0.82rem;color:var(--gray-600);margin-bottom:10px;font-weight:500;">Follow Us</p>
+              <div class="social-icons">
+                <a href="[ADD FACEBOOK LINK]" class="social-icon" title="Facebook">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                  </svg>
+                </a>
+                <a href="[ADD INSTAGRAM LINK]" class="social-icon" title="Instagram">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+                <a href="[ADD YOUTUBE LINK]" class="social-icon" title="YouTube">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
+                  </svg>
+                </a>
+                <a href="[ADD OTHER SOCIAL LINK]" class="social-icon" title="Other">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="contact-map">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <p>[ADD GOOGLE MAP LINK HERE]</p>
+              <p style="font-size:0.75rem;text-align:center;padding:0 20px;">[Replace with Google Maps &lt;iframe&gt;
+                embed code]</p>
+            </div>
+          </div>
+          <!-- Right: Contact Form -->
+          <div class="contact-form-box">
+            <h3>Send Us an Enquiry</h3>
+            <p>Fill in the form below and we'll get back to you as soon as possible.</p>
+            <div id="contactFormWrap">
+              <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" id="contactName" placeholder="[Name]" required>
+              </div>
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="contactPhone" placeholder="[Phone Number]">
+              </div>
+              <div class="form-group">
+                <label>Message *</label>
+                <textarea id="contactMessage" placeholder="[Your message or enquiry]"></textarea>
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;"
+                onclick="submitContactForm()">Send Message</button>
+            </div>
+            <div class="form-success" id="contactSuccess">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <h4>Message Sent!</h4>
+              <p>Thank you! We will contact you soon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!-- /page-contact -->
+
+  <!-- ======================== JOIN NOW PAGE ======================== -->
+  <div id="page-join" class="page">
+    <div class="join-page-hero">
+      <div class="container">
+        <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Enrol Today</span>
+        <h1>Enroll Now</h1>
+        <p>Fill in the form below and we'll get in touch to confirm your enrolment.</p>
+      </div>
+    </div>
+
+    <section style="padding: 48px 0 80px;">
+      <div class="container">
+        <div class="join-form-container">
+          <div class="join-form-box fade-in" id="joinFormWrap">
+            <h3>Application Form</h3>
+            <p>Please fill in all required fields. Our team will contact you within 24 hours.</p>
+
+            <!-- Required Fields -->
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="joinName" placeholder="[Your Full Name]" required>
+              </div>
+              <div class="form-group">
+                <label>Age *</label>
+                <input type="number" id="joinAge" placeholder="[Your Age]" min="16" max="70" required>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="joinPhone" placeholder="[Phone Number]" required>
+              </div>
+              <div class="form-group">
+                <label>Email ID *</label>
+                <input type="email" id="joinEmail" placeholder="[Email Address]" required>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Select Course / Service *</label>
+                <select id="joinCourse" required>
+                  <option value="">— Select a Course —</option>
+                  <option value="Course 1">[Course Name 1]</option>
+                  <option value="Course 2">[Course Name 2]</option>
+                  <option value="Course 3">[Course Name 3]</option>
+                  <option value="Course 4">[Course Name 4]</option>
+                  <option value="Extra 1">[Extra Service 1]</option>
+                  <option value="Extra 2">[Extra Service 2]</option>
+                  <option value="Extra 3">[Extra Service 3]</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Preferred Training Timing *</label>
+                <select id="joinTiming" required>
+                  <option value="">— Select Timing —</option>
+                  <option value="Morning">[Morning Slot — e.g. 6:00 AM – 9:00 AM]</option>
+                  <option value="Afternoon">[Afternoon Slot — e.g. 11:00 AM – 2:00 PM]</option>
+                  <option value="Evening">[Evening Slot — e.g. 4:00 PM – 7:00 PM]</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="form-divider">
+            <p style="font-size:0.82rem;color:var(--gray-600);margin-bottom:16px;">Optional Information <span
+                class="optional-label">(helps us serve you better)</span></p>
+
+            <div class="form-group">
+              <label>Address <span class="optional-label">Optional</span></label>
+              <input type="text" placeholder="[Your Address — Street, Area, City]">
+            </div>
+            <div class="form-group">
+              <label>Message / Additional Notes <span class="optional-label">Optional</span></label>
+              <textarea placeholder="[Any additional information, questions, or special requirements]"></textarea>
+            </div>
+
+            <div
+              style="background:var(--blue-light);border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:0.82rem;color:var(--blue);">
+              <strong>Note:</strong> [ADD NOTE HERE — e.g. "Your details will be sent to our team via email/WhatsApp. We
+              will contact you within 24 hours to confirm your enrollment."]
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;"
+              onclick="submitJoinForm()">Submit Application</button>
+          </div>
+          <div class="join-form-box" id="joinSuccess" style="display:none;text-align:center;padding:60px 40px;">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"
+              style="margin-bottom:20px;">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <h3 style="font-family:'Poppins';font-size:1.5rem;color:var(--gray-800);margin-bottom:12px;">Thank You!</h3>
+            <p style="color:var(--gray-600);">We have received your application. Our team will contact you soon.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:24px;" onclick="showPage('home')">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!-- /page-join -->
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:14px;display:inline-flex;">
+            <div class="logo-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="1" y="3" width="15" height="13" rx="2" />
+                <path d="M16 8h4l3 5v3h-7V8z" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+            <div class="logo-text" style="color:#fff;">
+              [SCHOOL NAME]<br>
+              <span style="color:#93c5fd;font-weight:400;font-size:0.65rem;">Driving School</span>
+            </div>
+          </div>
+          <p>[ADD LOGO HERE] — Brief one or two line description of the driving school and its commitment to road
+            safety.</p>
+          <div class="footer-socials">
+            <a href="[FACEBOOK]" class="footer-social"><svg width="15" height="15" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+              </svg></a>
+            <a href="[INSTAGRAM]" class="footer-social"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg></a>
+            <a href="[YOUTUBE]" class="footer-social"><svg width="15" height="15" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
+              </svg></a>
+            <a href="[WHATSAPP]" class="footer-social"><svg width="15" height="15" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home" onclick="showPage('home')">Home</a></li>
+            <li><a href="#courses" onclick="showPage('courses')">Courses & Services</a></li>
+            <li><a href="#about" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+            <li><a href="#join" onclick="showPage('join')">Join Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <ul>
+            <li><a href="#courses" onclick="showPage('courses')">[Course Name 1]</a></li>
+            <li><a href="#courses" onclick="showPage('courses')">[Course Name 2]</a></li>
+            <li><a href="#courses" onclick="showPage('courses')">[Course Name 3]</a></li>
+            <li><a href="#courses" onclick="showPage('courses')">[Course Name 4]</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>[ADD CONTACT NUMBER HERE]</div>
+          <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>[ADD EMAIL ADDRESS HERE]</div>
+          <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>[ADD OFFICE ADDRESS HERE]</div>
+          <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>[ADD OFFICE TIMINGS HERE]</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        © <span id="year"></span> [DRIVING SCHOOL NAME]. All Rights Reserved. | Designed with care for road safety.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/[WHATSAPP NUMBER]" class="whatsapp-float" title="Chat on WhatsApp" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- ======================== JAVASCRIPT ======================== -->
+  <script src="main.js" defer></script>
+</body>
+
+</html>

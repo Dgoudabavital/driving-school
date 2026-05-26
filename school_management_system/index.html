@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveMaster | School & Service Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            blue: '#1d4ed8',
+                            light: '#eff6ff',
+                            accent: '#f97316' // Orange
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .module-view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .module-view.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #f97316;
+        }
+
+        .nav-link {
+            border-left: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        /* Modal transitions */
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 h-screen flex overflow-hidden font-sans">
+
+    <!-- STREAMING_CHUNK:Sidebar -->
+    <aside class="w-64 bg-brand-dark text-white flex flex-col shadow-xl z-20">
+        <div class="h-16 flex items-center px-6 border-b border-gray-700 bg-gray-900">
+            <i data-lucide="steering-wheel" class="text-brand-accent w-6 h-6 mr-3"></i>
+            <h1 class="text-xl font-bold tracking-wider">DriveMaster</h1>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li><a href="#" onclick="switchModule('dashboard')"
+                        class="nav-link active flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="dashboard"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                        Dashboard</a></li>
+                <li><a href="#" onclick="switchModule('registration')"
+                        class="nav-link flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="registration"><i data-lucide="users" class="w-5 h-5 mr-3"></i> Registrations</a>
+                </li>
+                <li><a href="#" onclick="switchModule('training')"
+                        class="nav-link flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="training"><i data-lucide="calendar-check" class="w-5 h-5 mr-3"></i> Training
+                        Schedule</a></li>
+                <li><a href="#" onclick="switchModule('vehicles')"
+                        class="nav-link flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="vehicles"><i data-lucide="car" class="w-5 h-5 mr-3"></i> Vehicle Mgmt</a></li>
+                <li><a href="#" onclick="switchModule('inspection')"
+                        class="nav-link flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="inspection"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>
+                        Inspections</a></li>
+                <li><a href="#" onclick="switchModule('safety')"
+                        class="nav-link flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="safety"><i data-lucide="shield-alert" class="w-5 h-5 mr-3"></i> Safety & Rules</a>
+                </li>
+                <li><a href="#" onclick="switchModule('rto')"
+                        class="nav-link flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="rto"><i data-lucide="file-text" class="w-5 h-5 mr-3"></i> Insurance / RTO</a></li>
+                <li><a href="#" onclick="switchModule('performance')"
+                        class="nav-link flex items-center px-6 py-3 hover:bg-gray-800 text-sm font-medium"
+                        data-target="performance"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i> Performance</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-xs text-gray-500 text-center">
+            &copy; 2026 DriveMaster System
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+
+        <!-- Header -->
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-8 z-10">
+            <h2 id="module-title" class="text-xl font-semibold text-gray-700">Dashboard</h2>
+            <div class="flex items-center space-x-4">
+                <button class="relative p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <div
+                    class="h-8 w-8 bg-brand-blue rounded-full flex items-center justify-center text-white font-bold text-sm">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Viewport -->
+        <div class="flex-1 overflow-y-auto p-8 relative">
+
+            <!-- STREAMING_CHUNK:Building Dashboard -->
+            <section id="view-dashboard" class="module-view active">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 flex items-center">
+                        <div
+                            class="w-14 h-14 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center mr-4">
+                            <i data-lucide="users" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Total Students</p>
+                            <p class="text-2xl font-bold text-gray-800" id="dash-total-students">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 flex items-center">
+                        <div
+                            class="w-14 h-14 bg-green-50 text-green-600 rounded-full flex items-center justify-center mr-4">
+                            <i data-lucide="car" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Active Vehicles</p>
+                            <p class="text-2xl font-bold text-gray-800" id="dash-total-vehicles">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 flex items-center">
+                        <div
+                            class="w-14 h-14 bg-orange-50 text-brand-accent rounded-full flex items-center justify-center mr-4">
+                            <i data-lucide="alert-circle" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Pending Inspections</p>
+                            <p class="text-2xl font-bold text-gray-800" id="dash-pending-inspections">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mb-8">
+                    <button onclick="switchModule('registration')"
+                        class="bg-brand-blue hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg flex items-center shadow-md transition-all text-sm font-medium">
+                        <i data-lucide="user-plus" class="w-4 h-4 mr-2"></i> New Registration
+                    </button>
+                    <button onclick="switchModule('inspection')"
+                        class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-5 py-2.5 rounded-lg flex items-center shadow-sm transition-all text-sm font-medium">
+                        <i data-lucide="clipboard-list" class="w-4 h-4 mr-2"></i> Log Service/Inspection
+                    </button>
+                </div>
+            </section>
+
+            <!-- STREAMING_CHUNK:User Registration -->
+            <section id="view-registration" class="module-view">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-gray-800">Student Directory</h3>
+                        <button onclick="openModal('studentModal')"
+                            class="bg-brand-blue hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all flex items-center">
+                            <i data-lucide="plus" class="w-4 h-4 mr-1"></i> Add Student
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                                    <th class="px-6 py-3 font-medium">Name</th>
+                                    <th class="px-6 py-3 font-medium">Contact</th>
+                                    <th class="px-6 py-3 font-medium">Vehicle Class</th>
+                                    <th class="px-6 py-3 font-medium">Status</th>
+                                    <th class="px-6 py-3 font-medium text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-table-body" class="divide-y divide-gray-100">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="student-empty-state" class="hidden p-8 text-center text-gray-500">
+                        <i data-lucide="users" class="w-12 h-12 mx-auto text-gray-300 mb-3"></i>
+                        <p>No students registered yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STREAMING_CHUNK:Driving Training -->
+            <section id="view-training" class="module-view">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-800">Upcoming Sessions</h3>
+                            <button onclick="openModal('sessionModal')"
+                                class="bg-white hover:bg-gray-50 text-brand-blue border border-gray-200 px-3 py-1.5 rounded text-sm font-medium shadow-sm transition-all">Schedule
+                                Session</button>
+                        </div>
+                        <div class="space-y-4" id="sessions-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <div id="session-empty-state" class="hidden py-8 text-center text-gray-500">
+                            <p>No upcoming sessions scheduled.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-6">Student Progress</h3>
+                        <div class="space-y-5" id="progress-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STREAMING_CHUNK:Vehicle Management -->
+            <section id="view-vehicles" class="module-view">
+                <div class="flex justify-end mb-6">
+                    <button onclick="openModal('vehicleModal')"
+                        class="bg-brand-blue hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all flex items-center">
+                        <i data-lucide="plus" class="w-4 h-4 mr-1"></i> Add Vehicle
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="vehicles-grid">
+                    <!-- Populated dynamically -->
+                </div>
+                <div id="vehicle-empty-state"
+                    class="hidden bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center text-gray-500">
+                    <i data-lucide="car" class="w-12 h-12 mx-auto text-gray-300 mb-3"></i>
+                    <p>No vehicles added to the fleet yet.</p>
+                </div>
+            </section>
+
+            <!-- STREAMING_CHUNK:Inspection Module -->
+            <section id="view-inspection" class="module-view">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-6">New Inspection Worksheet</h3>
+                        <form id="inspection-form" onsubmit="handleInspectionSubmit(event)">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Select Vehicle</label>
+                                <select id="inspect-vehicle" required
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none">
+                                </select>
+                            </div>
+                            <div class="mb-5 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-medium text-sm text-gray-700 mb-3">Checklist</h4>
+                                <div class="space-y-3">
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="checkbox" id="chk-engine"
+                                            class="w-4 h-4 text-brand-blue rounded border-gray-300">
+                                        <span class="text-sm text-gray-700">Engine & Fluids Check</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="checkbox" id="chk-tires"
+                                            class="w-4 h-4 text-brand-blue rounded border-gray-300">
+                                        <span class="text-sm text-gray-700">Tire Tread & Pressure</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="checkbox" id="chk-brakes"
+                                            class="w-4 h-4 text-brand-blue rounded border-gray-300">
+                                        <span class="text-sm text-gray-700">Braking System Check</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="checkbox" id="chk-lights"
+                                            class="w-4 h-4 text-brand-blue rounded border-gray-300">
+                                        <span class="text-sm text-gray-700">Lights & Indicators</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-5">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Inspection Result</label>
+                                <select id="inspect-result" required
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                                    <option value="Pass">Pass - Good Condition</option>
+                                    <option value="Needs Maintenance">Needs Maintenance</option>
+                                    <option value="Fail">Fail - Grounded</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                                <textarea id="inspect-notes" rows="2"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none placeholder-gray-400"
+                                    placeholder="Mechanic notes..."></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-brand-blue hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg shadow-sm transition">Log
+                                Inspection</button>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-6">Recent Inspections</h3>
+                        <div class="space-y-4" id="inspection-history-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STREAMING_CHUNK:Safety & Rules -->
+            <section id="view-safety" class="module-view">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 mb-6 text-center">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Road Safety Education</h2>
+                    <p class="text-gray-500 mb-6">Reference materials for students to understand traffic signs and
+                        driving rules.</p>
+                    <button onclick="alert('Quiz functionality mock: launching safety questionnaire!')"
+                        class="bg-brand-accent hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-medium shadow-md transition-all inline-flex items-center">
+                        <i data-lucide="help-circle" class="w-5 h-5 mr-2"></i> Launch Safety Quiz
+                    </button>
+                </div>
+
+                <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Common Traffic Signs</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <!-- Stop Sign -->
+                    <div
+                        class="bg-white p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center shadow-sm">
+                        <div
+                            class="w-16 h-16 bg-red-600 transform rotate-45 flex items-center justify-center border-2 border-white outline outline-2 outline-red-600 mb-3 rounded-sm">
+                            <span
+                                class="text-white font-bold text-[10px] uppercase transform -rotate-45 block">Stop</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-700">Stop</p>
+                    </div>
+                    <!-- Yield Sign -->
+                    <div
+                        class="bg-white p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center shadow-sm">
+                        <div
+                            class="w-0 h-0 border-l-[32px] border-l-transparent border-t-[55px] border-t-red-500 border-r-[32px] border-r-transparent mb-3 relative drop-shadow-sm">
+                            <div
+                                class="absolute -top-[50px] -left-[27px] w-0 h-0 border-l-[27px] border-l-transparent border-t-[46.5px] border-t-white border-r-[27px] border-r-transparent block z-10">
+                            </div>
+                            <span
+                                class="absolute z-20 text-[8px] font-bold text-red-600 top-[-44px] left-[-16px] uppercase tracking-tighter">Yield</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-700">Yield</p>
+                    </div>
+                    <!-- Speed Limit -->
+                    <div
+                        class="bg-white p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center shadow-sm">
+                        <div
+                            class="w-16 h-16 rounded-full border-[6px] border-red-600 flex flex-col items-center justify-center mb-3">
+                            <span class="text-[9px] text-gray-800 uppercase leading-[8px] mt-1 font-bold">Speed</span>
+                            <span class="text-[9px] text-gray-800 uppercase leading-[8px] font-bold">Limit</span>
+                            <span class="text-lg font-black text-gray-900 leading-none">50</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-700">Speed Limit</p>
+                    </div>
+                    <!-- No Parking -->
+                    <div
+                        class="bg-white p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center shadow-sm">
+                        <div
+                            class="w-16 h-16 rounded-full border-[6px] border-red-600 flex items-center justify-center relative mb-3 overflow-hidden bg-white">
+                            <span class="text-3xl font-black text-blue-900 absolute">P</span>
+                            <div class="absolute w-full h-[6px] bg-red-600 transform -rotate-45 z-10"></div>
+                        </div>
+                        <p class="text-sm font-medium text-gray-700">No Parking</p>
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Golden Rules</h3>
+                <ul class="space-y-3 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <li class="flex items-start"><i data-lucide="check-circle-2"
+                            class="text-green-500 w-5 h-5 mr-3 flex-shrink-0 mt-0.5"></i> <span
+                            class="text-gray-700 text-sm">Always wear your seatbelt regardless of the distance.</span>
+                    </li>
+                    <li class="flex items-start"><i data-lucide="check-circle-2"
+                            class="text-green-500 w-5 h-5 mr-3 flex-shrink-0 mt-0.5"></i> <span
+                            class="text-gray-700 text-sm">Maintain a safe following distance (at least 3 seconds
+                            rule).</span></li>
+                    <li class="flex items-start"><i data-lucide="check-circle-2"
+                            class="text-green-500 w-5 h-5 mr-3 flex-shrink-0 mt-0.5"></i> <span
+                            class="text-gray-700 text-sm">Do not use mobile phones while driving. Pull over if
+                            urgent.</span></li>
+                    <li class="flex items-start"><i data-lucide="check-circle-2"
+                            class="text-green-500 w-5 h-5 mr-3 flex-shrink-0 mt-0.5"></i> <span
+                            class="text-gray-700 text-sm">Respect the right of way for pedestrians and emergency
+                            vehicles.</span></li>
+                </ul>
+            </section>
+
+            <!-- STREAMING_CHUNK:Insurance/RTO -->
+            <section id="view-rto" class="module-view">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-6 flex items-center"><i data-lucide="users"
+                                class="w-5 h-5 mr-2 text-brand-blue"></i> Student License Status</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse" id="license-table">
+                                <!-- Populated dynamically -->
+                            </table>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-6 flex items-center"><i data-lucide="shield"
+                                class="w-5 h-5 mr-2 text-red-500"></i> Insurance Renewals</h3>
+                        <div class="space-y-4" id="insurance-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STREAMING_CHUNK:Performance Tracking -->
+            <section id="view-performance" class="module-view">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex flex-col md:flex-row justify-between md:items-center mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800">Student Assessment Tracking</h3>
+                        <div class="mt-3 md:mt-0 relative w-full md:w-64">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i data-lucide="search" class="w-4 h-4 text-gray-400"></i>
+                            </div>
+                            <input type="text" id="perf-search" onkeyup="filterPerformance()"
+                                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                                placeholder="Search student...">
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                                    <th class="px-6 py-3 font-medium">Student Name</th>
+                                    <th class="px-6 py-3 font-medium">Attendance</th>
+                                    <th class="px-6 py-3 font-medium">Practical Score</th>
+                                    <th class="px-6 py-3 font-medium">Final Assessment</th>
+                                </tr>
+                            </thead>
+                            <tbody id="performance-table-body" class="divide-y divide-gray-100">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal Form: Add Student -->
+    <div id="studentModal" class="modal fixed inset-0 bg-gray-900 bg-opacity-50 z-50 items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md mx-4 animate-[fadeIn_0.2s_ease-out]">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-semibold text-gray-800">New Student Registration</h3>
+                <button onclick="closeModal('studentModal')" class="text-gray-400 hover:text-gray-600"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form class="p-6" onsubmit="handleStudentSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="stud-name" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                            <input type="number" id="stud-age" min="16" required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                        <div class="flex-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Contact No.</label>
+                            <input type="tel" id="stud-contact" required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Vehicle Type Enrolled</label>
+                        <select id="stud-vehicle"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                            <option value="4-Wheeler (LMV)">4-Wheeler (LMV)</option>
+                            <option value="2-Wheeler (MCWG)">2-Wheeler (MCWG)</option>
+                            <option value="Both (LMV + MCWG)">Both (LMV + MCWG)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <button type="submit"
+                        class="w-full bg-brand-blue hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg shadow-sm transition">Register
+                        Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Form: Add Vehicle -->
+    <div id="vehicleModal" class="modal fixed inset-0 bg-gray-900 bg-opacity-50 z-50 items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md mx-4">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-semibold text-gray-800">Add Fleet Vehicle</h3>
+                <button onclick="closeModal('vehicleModal')" class="text-gray-400 hover:text-gray-600"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form class="p-6" onsubmit="handleVehicleSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Registration No.</label>
+                        <input type="text" id="veh-number" placeholder="MH 01 AB 1234" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Vehicle Make & Model</label>
+                        <input type="text" id="veh-model" placeholder="Maruti Swift LXI" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Next Maintenance Due</label>
+                        <input type="date" id="veh-maint" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <button type="submit"
+                        class="w-full bg-brand-blue hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg shadow-sm transition">Save
+                        Vehicle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Form: Schedule Session -->
+    <div id="sessionModal" class="modal fixed inset-0 bg-gray-900 bg-opacity-50 z-50 items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md mx-4">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-semibold text-gray-800">Schedule Practical</h3>
+                <button onclick="closeModal('sessionModal')" class="text-gray-400 hover:text-gray-600"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form class="p-6" onsubmit="handleSessionSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Select Student</label>
+                        <select id="ses-student" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Instructor</label>
+                        <select id="ses-instructor" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                            <option value="John Doe">John Doe</option>
+                            <option value="Anita Sharma">Anita Sharma</option>
+                            <option value="Raj Kumar">Raj Kumar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date & Time</label>
+                        <input type="datetime-local" id="ses-date" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <button type="submit"
+                        class="w-full bg-brand-blue hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg shadow-sm transition">Schedule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- STREAMING_CHUNK:Javascript Logic -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // ------------------------- STATE MANAGEMENT -------------------------
+        let store = {
+            students: [],
+            vehicles: [
+                { id: 1, number: 'MH 02 XZ 9999', model: 'Hyundai Santro', nextMaintenance: '2026-06-15', status: 'Active' },
+                { id: 2, number: 'MH 02 BC 1021', model: 'Honda Activa', nextMaintenance: '2026-07-20', status: 'Active' }
+            ],
+            sessions: [],
+            inspections: []
+        };
+
+        // Load from LocalStorage
+        function initStore() {
+            const storedData = localStorage.getItem('driveMasterData');
+            if (storedData) {
+                store = JSON.parse(storedData);
+            } else {
+                saveStore();
+            }
+            renderAll();
+        }
+
+        function saveStore() {
+            localStorage.setItem('driveMasterData', JSON.stringify(store));
+            renderAll();
+        }
+
+        // ------------------------- ROUTING & VIEW LOGIC -------------------------
+        const views = {
+            'dashboard': 'Dashboard',
+            'registration': 'Student Registration',
+            'training': 'Driving Training',
+            'vehicles': 'Vehicle Management',
+            'inspection': 'Inspection Module',
+            'safety': 'Safety & Rules',
+            'rto': 'Insurance & RTO',
+            'performance': 'Performance Tracking'
+        };
+
+        function switchModule(moduleKey) {
+            // Update Title
+            document.getElementById('module-title').innerText = views[moduleKey];
+
+            // Hide all views
+            document.querySelectorAll('.module-view').forEach(v => v.classList.remove('active'));
+            // Remove active classes on nav
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+
+            // Show target view
+            document.getElementById('view-' + moduleKey).classList.add('active');
+            document.querySelector(`.nav-link[data-target="${moduleKey}"]`).classList.add('active');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            if (id === 'sessionModal') populateStudentDropdowns();
+            if (id === 'inspectModal') populateVehicleDropdowns();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // ------------------------- DATA SUBMISSIONS -------------------------
+        function handleStudentSubmit(e) {
+            e.preventDefault();
+            const newStudent = {
+                id: Date.now(),
+                name: document.getElementById('stud-name').value,
+                age: document.getElementById('stud-age').value,
+                contact: document.getElementById('stud-contact').value,
+                vehicle: document.getElementById('stud-vehicle').value,
+                status: 'Enrolled',
+                classesTaken: 0,
+                rtoStatus: 'LL Processing',
+                attendance: '100%',
+                score: 'N/A',
+                assessment: 'Pending'
+            };
+            store.students.push(newStudent);
+            saveStore();
+            e.target.reset();
+            closeModal('studentModal');
+        }
+
+        function handleVehicleSubmit(e) {
+            e.preventDefault();
+            const newVehicle = {
+                id: Date.now(),
+                number: document.getElementById('veh-number').value.toUpperCase(),
+                model: document.getElementById('veh-model').value,
+                nextMaintenance: document.getElementById('veh-maint').value,
+                status: 'Active'
+            };
+            store.vehicles.push(newVehicle);
+            saveStore();
+            e.target.reset();
+            closeModal('vehicleModal');
+        }
+
+        function handleSessionSubmit(e) {
+            e.preventDefault();
+            const studId = document.getElementById('ses-student').value;
+            const student = store.students.find(s => s.id == studId);
+
+            const newSession = {
+                id: Date.now(),
+                studentId: studId,
+                studentName: student ? student.name : 'Unknown',
+                instructor: document.getElementById('ses-instructor').value,
+                date: document.getElementById('ses-date').value
+            };
+            store.sessions.push(newSession);
+
+            // Increment progress
+            if (student) { student.classesTaken += 1; }
+
+            saveStore();
+            e.target.reset();
+            closeModal('sessionModal');
+        }
+
+        function handleInspectionSubmit(e) {
+            e.preventDefault();
+            const vehNumber = document.getElementById('inspect-vehicle').value;
+            const result = document.getElementById('inspect-result').value;
+            const notes = document.getElementById('inspect-notes').value;
+
+            const insp = {
+                date: new Date().toLocaleDateString(),
+                vehicleId: vehNumber,
+                result: result,
+                notes: notes
+            };
+            store.inspections.unshift(insp); // add to top
+
+            // update vehicle status if grounded
+            let matchedV = store.vehicles.find(v => v.number === vehNumber);
+            if (matchedV) {
+                if (result === 'Fail') matchedV.status = 'Grounded';
+                if (result === 'Needs Maintenance') matchedV.status = 'Needs Maint.';
+                if (result === 'Pass') matchedV.status = 'Active';
+            }
+
+            saveStore();
+            e.target.reset();
+            alert('Inspection Logged Successfully');
+        }
+
+        function updateStudentStatus(id, newStatus) {
+            let s = store.students.find(st => st.id == id);
+            if (s) { s.status = newStatus; saveStore(); }
+        }
+
+        // ------------------------- RENDERING LOGIC -------------------------
+        function renderAll() {
+            renderDashboard();
+            renderStudents();
+            renderVehicles();
+            renderSessions();
+            renderDropdowns();
+            renderInspections();
+            renderInsuranceRTO();
+            renderPerformance();
+            lucide.createIcons(); // refresh icons on new DOM elements
+        }
+
+        function renderDashboard() {
+            document.getElementById('dash-total-students').innerText = store.students.length;
+            document.getElementById('dash-total-vehicles').innerText = store.vehicles.length;
+
+            let pendingIns = store.vehicles.filter(v => new Date(v.nextMaintenance) < new Date()).length;
+            document.getElementById('dash-pending-inspections').innerText = pendingIns;
+        }
+
+        function renderStudents() {
+            const tb = document.getElementById('student-table-body');
+            const empty = document.getElementById('student-empty-state');
+
+            if (store.students.length === 0) {
+                tb.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            let html = '';
+            store.students.forEach(s => {
+                let badgeClass = s.status === 'Completed' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800';
+                html += `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="font-medium text-gray-800">${s.name}</div>
+                            <div class="text-xs text-gray-500">Age: ${s.age}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">${s.contact}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">${s.vehicle}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${badgeClass}">${s.status}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            ${s.status === 'Enrolled' ? `<button onclick="updateStudentStatus(${s.id}, 'Completed')" class="text-green-600 hover:text-green-900 mr-2 text-xs border border-green-200 px-2 py-1 rounded">Mark Complete</button>` : ''}
+                        </td>
+                    </tr>
+                `;
+            });
+            tb.innerHTML = html;
+        }
+
+        function renderVehicles() {
+            const grid = document.getElementById('vehicles-grid');
+            const empty = document.getElementById('vehicle-empty-state');
+
+            if (store.vehicles.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            let html = '';
+            store.vehicles.forEach(v => {
+                let statusDot = v.status === 'Active' ? 'bg-green-500' : (v.status === 'Grounded' ? 'bg-red-500' : 'bg-orange-500');
+
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col relative overflow-hidden">
+                        <div class="absolute top-0 right-0 py-1 px-3 bg-gray-50 text-xs font-semibold text-gray-500 rounded-bl-lg">${v.number}</div>
+                        <i data-lucide="car" class="w-8 h-8 text-gray-400 mb-3"></i>
+                        <h4 class="font-semibold text-gray-800 text-lg">${v.model}</h4>
+                        <div class="mt-4 pt-4 border-t border-gray-50 text-sm flex justify-between items-center">
+                            <div class="text-gray-500"><span class="block text-xs uppercase">Next Service</span> ${new Date(v.nextMaintenance).toLocaleDateString()}</div>
+                            <div class="flex items-center text-gray-700 font-medium text-xs">
+                                <span class="w-2.5 h-2.5 rounded-full ${statusDot} mr-1.5"></span> ${v.status}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function renderSessions() {
+            const list = document.getElementById('sessions-list');
+            const progList = document.getElementById('progress-list');
+            const empty = document.getElementById('session-empty-state');
+
+            // Render upcoming
+            if (store.sessions.length === 0) {
+                list.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                let html = '';
+                // Sort by date ascending (naive)
+                let upcoming = [...store.sessions].sort((a, b) => new Date(a.date) - new Date(b.date));
+                upcoming.forEach(s => {
+                    let d = new Date(s.date);
+                    html += `
+                        <div class="flex items-center p-3 hover:bg-gray-50 rounded-lg border border-transparent hover:border-gray-100 transition">
+                            <div class="bg-blue-50 text-brand-blue rounded-lg w-12 h-12 flex flex-col items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-xs font-bold uppercase leading-tight">${d.toLocaleString('en-us', { month: 'short' })}</span>
+                                <span class="text-sm font-black leading-tight">${d.getDate()}</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-800 text-sm">${s.studentName}</p>
+                                <p class="text-xs text-gray-500"><i data-lucide="clock" class="inline w-3 h-3"></i> ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · Instructor: ${s.instructor}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+            }
+
+            // Render Progress
+            let phtml = '';
+            store.students.slice(0, 5).forEach(s => {
+                let maxClasses = 15;
+                let pct = Math.min((s.classesTaken / maxClasses) * 100, 100).toFixed(0);
+                phtml += `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-medium text-gray-700">${s.name}</span>
+                            <span class="text-brand-blue font-bold">${s.classesTaken}/${maxClasses} Classes</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-brand-blue h-2 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            if (!phtml) phtml = '<p class="text-sm text-gray-500">No active students.</p>';
+            progList.innerHTML = phtml;
+        }
+
+        function renderDropdowns() {
+            populateStudentDropdowns();
+            populateVehicleDropdowns();
+        }
+
+        function populateStudentDropdowns() {
+            const ddl = document.getElementById('ses-student');
+            if (!ddl) return;
+            ddl.innerHTML = '<option value="">Select Student...</option>';
+            store.students.filter(s => s.status === 'Enrolled').forEach(s => {
+                ddl.innerHTML += `<option value="${s.id}">${s.name} (${s.vehicle})</option>`;
+            });
+        }
+
+        function populateVehicleDropdowns() {
+            const vdrop = document.getElementById('inspect-vehicle');
+            if (!vdrop) return;
+            vdrop.innerHTML = '<option value="">Select a Vehicle...</option>';
+            store.vehicles.forEach(v => {
+                vdrop.innerHTML += `<option value="${v.number}">${v.number} - ${v.model}</option>`;
+            });
+        }
+
+        function renderInspections() {
+            const list = document.getElementById('inspection-history-list');
+            if (store.inspections.length === 0) {
+                list.innerHTML = '<p class="text-sm text-gray-500">No inspections logged yet.</p>';
+                return;
+            }
+            let html = '';
+            store.inspections.slice(0, 10).forEach(i => {
+                let badge = i.result === 'Pass' ? 'text-green-600 bg-green-50' :
+                    (i.result === 'Fail' ? 'text-red-600 bg-red-50' : 'text-orange-600 bg-orange-50');
+                html += `
+                    <div class="border-l-2 border-gray-200 pl-4 py-1 relative">
+                        <div class="absolute w-2.5 h-2.5 bg-gray-300 rounded-full -left-[6px] top-2 border-2 border-white"></div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">${i.vehicleId}</p>
+                                <p class="text-xs text-gray-500">${i.date}</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-sm uppercase ${badge}">${i.result}</span>
+                        </div>
+                        ${i.notes ? `<p class="mt-1 text-xs text-gray-600 italic">"${i.notes}"</p>` : ''}
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        function renderInsuranceRTO() {
+            const licTable = document.getElementById('license-table');
+            const insList = document.getElementById('insurance-list');
+
+            // License Table
+            let lhtml = `<thead><tr class="bg-gray-50 text-gray-500 text-[10px] uppercase tracking-wider"><th class="px-4 py-2 font-medium">Student</th><th class="px-4 py-2 font-medium text-right">RTO Status</th></tr></thead><tbody class="divide-y divide-gray-50">`;
+            store.students.forEach(s => {
+                lhtml += `<tr>
+                    <td class="px-4 py-3 text-sm text-gray-800 font-medium">${s.name}</td>
+                    <td class="px-4 py-3 text-sm text-right"><span class="bg-yellow-50 text-yellow-700 text-[10px] font-bold px-2 py-1 rounded-sm uppercase border border-yellow-200">${s.rtoStatus}</span></td>
+                </tr>`;
+            });
+            lhtml += `</tbody>`;
+            if (store.students.length === 0) lhtml = '<tr><td class="text-sm text-gray-500 p-4 text-center">No students found.</td></tr>';
+            licTable.innerHTML = lhtml;
+
+            // Insurances
+            let ihtml = '';
+            store.vehicles.forEach(v => {
+                ihtml += `
+                    <div class="flex items-center justify-between p-3 border border-gray-100 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded bg-gray-50 flex items-center justify-center mr-3"><i data-lucide="shield-check" class="w-4 h-4 text-gray-400"></i></div>
+                            <div><p class="text-sm font-semibold text-gray-800">${v.number}</p><p class="text-xs text-gray-500">Insurance Valid</p></div>
+                        </div>
+                        <button class="text-xs text-brand-blue font-medium bg-blue-50 px-2 py-1 rounded">View Policy</button>
+                    </div>
+                `;
+            });
+            if (!ihtml) ihtml = '<p class="text-sm text-gray-500">No vehicles tracked.</p>';
+            insList.innerHTML = ihtml;
+        }
+
+        function renderPerformance() {
+            const tb = document.getElementById('performance-table-body');
+            let term = document.getElementById('perf-search').value.toLowerCase();
+
+            let filtered = store.students.filter(s => s.name.toLowerCase().includes(term));
+
+            let html = '';
+            filtered.forEach(s => {
+                html += `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">${s.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">${s.attendance}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">${s.score}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">${s.assessment}</span>
+                        </td>
+                    </tr>
+                `;
+            });
+            if (!html) html = `<tr><td colspan="4" class="px-6 py-8 text-center text-gray-500 text-sm">No results found.</td></tr>`;
+            tb.innerHTML = html;
+        }
+
+        function filterPerformance() {
+            renderPerformance();
+            lucide.createIcons();
+        }
+
+        // INIT
+        window.addEventListener('DOMContentLoaded', () => {
+            initStore();
+        });
+    </script>
+</body>
+
+</html>
